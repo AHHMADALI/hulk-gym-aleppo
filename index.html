@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hulk Gym — اصنع قوتك | شارع المحافظة، حلب</title>
+<meta name="description" content="Hulk Gym في شارع المحافظة بحلب. دوام ميكس وسيدات ورجال. تواصل واتساب +963 948 990 954">
+<style>
+:root{
+  --ink:#111111; --canvas:#ffffff; --soft:#f5f5f5;
+  --charcoal:#39393b; --mute:#707072; --stone:#9e9ea0;
+  --hairline:#cacacb; --hairline-soft:#e5e5e5;
+  --green:#22c55e; --green-deep:#15803d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Helvetica Neue",Arial,sans-serif;background:var(--canvas);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video,iframe{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ===== Utility bar ===== */
+.utility{background:var(--soft);color:var(--ink);font-size:12px;font-weight:500;min-height:36px;display:flex;align-items:center}
+.utility .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding-top:8px;padding-bottom:8px}
+.utility b{color:var(--green-deep)}
+.utility a{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+
+/* ===== Nav ===== */
+.nav{background:var(--canvas);height:64px;display:flex;align-items:center;box-shadow:inset 0 -1px 0 var(--hairline-soft);position:sticky;top:0;z-index:50}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;width:100%}
+.logo{font-size:22px;font-weight:900;letter-spacing:.5px;direction:ltr}
+.logo span{color:var(--green)}
+.nav-links{display:none;gap:32px;font-size:16px;font-weight:500}
+.nav-links a{padding:8px 0}
+.nav-links a:hover{box-shadow:inset 0 -2px 0 var(--green)}
+
+/* ===== Buttons: pill only ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+  font-family:inherit;font-size:16px;font-weight:600;line-height:1.5;
+  padding:14px 32px;min-height:48px;border-radius:9999px;transition:transform .15s ease,opacity .15s ease}
+.btn:active{transform:scale(.97);opacity:.85}
+.btn-black{background:var(--ink);color:#fff}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-green{background:var(--green);color:#0a1f10}
+.btn-soft{background:var(--soft);color:var(--ink)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* ===== Hero: full-screen campaign ===== */
+.hero{position:relative;min-height:calc(100svh - 100px);background:var(--ink) url("assets/poster.jpg") center 30%/cover no-repeat;color:#fff;overflow:hidden;display:flex;align-items:flex-end}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(17,17,17,.94) 0%,rgba(17,17,17,.45) 45%,rgba(17,17,17,.12) 100%)}
+.hero-content{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:48px 24px 56px}
+.eyebrow{display:inline-block;background:#fff;color:var(--ink);font-size:12px;font-weight:700;padding:4px 16px;border-radius:9999px;margin-bottom:16px}
+.eyebrow i{font-style:normal;color:var(--green-deep)}
+.hero h1{font-size:clamp(56px,15vw,120px);font-weight:900;line-height:.92;letter-spacing:0;text-transform:uppercase;direction:ltr;text-align:right}
+.hero h1 .g{color:var(--green)}
+.hero .slogan{font-size:clamp(32px,8vw,56px);font-weight:900;line-height:1.15;margin-top:8px}
+.hero .sub{font-size:16px;color:#e5e5e5;max-width:520px;margin:16px 0 24px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ===== Hours strip ===== */
+.strip{background:var(--ink);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:1fr;gap:0}
+.strip-item{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid #2b2b2b}
+.strip-item:last-child{border-bottom:0}
+.strip-item .who{font-weight:700;font-size:16px}
+.strip-item .who::before{content:"";display:inline-block;width:8px;height:8px;background:var(--green);margin-left:8px;vertical-align:middle}
+.strip-item .time{color:var(--stone);font-size:14px;font-weight:500;direction:rtl;white-space:nowrap}
+
+/* ===== Sections ===== */
+section{padding:48px 0}
+.kicker{font-size:12px;font-weight:700;color:var(--green-deep);letter-spacing:.5px;margin-bottom:8px}
+h2{font-size:32px;font-weight:800;line-height:1.2;margin-bottom:16px}
+.lead{font-size:16px;color:var(--charcoal);max-width:640px}
+.lead+.lead{margin-top:16px}
+
+/* ===== Flat cards: no radius, no shadow ===== */
+.cards{display:grid;grid-template-columns:1fr;gap:8px;margin-top:24px}
+.card{background:var(--soft);padding:32px 24px}
+.card.dark{background:var(--ink);color:#fff}
+.card .tag{display:inline-block;background:#fff;color:var(--ink);border:1px solid var(--hairline);font-size:12px;font-weight:700;padding:4px 16px;border-radius:9999px;margin-bottom:16px}
+.card.dark .tag{background:var(--green);border-color:var(--green);color:#0a1f10}
+.card h3{font-size:24px;font-weight:800;line-height:1.2;margin-bottom:8px}
+.card .big-time{font-size:32px;font-weight:900;line-height:1.2;margin:8px 0}
+.card .big-time small{font-size:16px;font-weight:600;color:var(--mute)}
+.card.dark .big-time small{color:var(--stone)}
+.card p{font-size:14px;color:var(--mute)}
+.card.dark p{color:var(--stone)}
+.card .btn{margin-top:24px}
+
+/* services */
+.svc-num{font-size:14px;font-weight:900;color:var(--green-deep);direction:ltr;text-align:right;margin-bottom:16px}
+.card h3.svc{margin-bottom:8px}
+
+/* ===== Form ===== */
+.form-sec{background:var(--soft)}
+form{margin-top:24px;display:grid;gap:8px;max-width:640px}
+label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+input,select,textarea{width:100%;font-family:inherit;font-size:16px;color:var(--ink);background:#fff;
+  border:1px solid var(--hairline);border-radius:24px;padding:12px 20px;min-height:48px;appearance:none}
+textarea{border-radius:24px;resize:vertical;min-height:96px}
+input:focus,select:focus,textarea:focus{outline:none;border:2px solid var(--ink);padding:11px 19px}
+.form-note{font-size:12px;color:var(--mute);margin-top:8px}
+form .btn{justify-self:start;margin-top:8px}
+
+/* ===== Location ===== */
+.map-frame{margin-top:24px;background:var(--soft)}
+.map-frame iframe{width:100%;height:360px;border:0}
+.loc-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.contact-list{margin-top:24px;max-width:640px}
+.contact-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;border-bottom:1px solid var(--hairline);font-size:16px;font-weight:600}
+.contact-row:first-child{border-top:1px solid var(--hairline)}
+.contact-row span{color:var(--mute);font-weight:500;font-size:14px}
+.contact-row a{text-decoration:underline;text-underline-offset:3px;direction:ltr}
+
+/* ===== Footer ===== */
+footer{background:var(--ink);color:#fff;padding:48px 0 32px}
+footer .logo{margin-bottom:16px}
+footer p{color:var(--stone);font-size:14px;max-width:480px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.foot-links a{background:#222;color:#fff;font-size:14px;font-weight:600;padding:8px 20px;border-radius:9999px;min-height:40px;display:inline-flex;align-items:center}
+.foot-bottom{border-top:1px solid #2b2b2b;padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute)}
+.foot-bottom .baymax{letter-spacing:1px;font-weight:600}
+
+/* ===== Floating WhatsApp ===== */
+.wa-float{position:fixed;bottom:24px;left:24px;z-index:60;width:56px;height:56px;border-radius:9999px;
+  background:var(--green);color:#0a1f10;display:flex;align-items:center;justify-content:center}
+.wa-float svg{width:28px;height:28px}
+.wa-float:active{transform:scale(.95)}
+
+/* ===== Reveal (subtle, respects reduced motion) ===== */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:767px){
+  .hero{background-size:190% auto;background-position:center 12%}
+  .hero video{object-fit:contain;object-position:center 12%}
+}
+@media(min-width:768px){
+  section{padding:64px 0}
+  .nav-links{display:flex}
+  .strip .wrap{grid-template-columns:repeat(3,1fr);gap:32px}
+  .strip-item{border-bottom:0;flex-direction:column;align-items:flex-start;gap:4px;padding:24px 0}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .cards.two{grid-template-columns:repeat(2,1fr)}
+  .hero-content{padding-bottom:72px}
+}
+</style>
+</head>
+<body>
+
+<div class="utility">
+  <div class="wrap">
+    <div>شارع المحافظة، حلب — <b>ميكس / سيدات / رجال</b></div>
+    <a href="https://wa.me/963948990954" target="_blank" rel="noopener">واتساب: <span dir="ltr">+963 948 990 954</span></a>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">HULK<span> GYM</span></a>
+    <nav class="nav-links">
+      <a href="#about">عن الصالة</a>
+      <a href="#hours">الدوام</a>
+      <a href="#services">الخدمات</a>
+      <a href="#join">استفسر</a>
+      <a href="#location">الموقع</a>
+    </nav>
+    <a class="btn btn-black" style="padding:10px 24px;min-height:44px" href="https://wa.me/963948990954" target="_blank" rel="noopener">تواصل معنا</a>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<div class="hero" id="top">
+  <video autoplay muted loop playsinline poster="assets/poster.jpg" aria-hidden="true">
+    <source src="assets/hero-bg.mp4" type="video/mp4">
+  </video>
+  <div class="hero-content">
+    <span class="eyebrow">شارع المحافظة — حلب <i>●</i> ميكس / سيدات / رجال</span>
+    <h1>HULK <span class="g">GYM</span></h1>
+    <div class="slogan">اصنع قوتك.</div>
+    <p class="sub">صالة Hulk Gym بحلب، بدوام منظم على ثلاث فترات: ميكس صباحاً، سيدات ظهراً، ورجال مساءً. ابعتلنا واتساب واسأل عن الاشتراك والمواعيد.</p>
+    <div class="hero-cta">
+      <a class="btn btn-white" href="https://wa.me/963948990954?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%A8%D8%B5%D8%A7%D9%84%D8%A9%20Hulk%20Gym" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+        استفسر على واتساب
+      </a>
+      <a class="btn btn-green" href="#hours">شوف أوقات الدوام</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Hours strip ===== -->
+<div class="strip" aria-label="أوقات الدوام">
+  <div class="wrap">
+    <div class="strip-item"><span class="who">ميكس</span><span class="time">8 صباحاً – 12 ظهراً</span></div>
+    <div class="strip-item"><span class="who">سيدات</span><span class="time">12 ظهراً – 5 مساءً</span></div>
+    <div class="strip-item"><span class="who">رجال</span><span class="time">5 مساءً – 10 مساءً</span></div>
+  </div>
+</div>
+
+<!-- ===== About ===== -->
+<section id="about">
+  <div class="wrap reveal">
+    <div class="kicker">عن الصالة</div>
+    <h2>مكانك لتتمرّن<br>على وقتك.</h2>
+    <p class="lead">Hulk Gym صالة رياضية بشارع المحافظة بحلب، منظمة بدوام واضح على ثلاث فترات باليوم حتى كل واحد يلاقي وقته المناسب: فترة ميكس بالصباح، فترة خاصة للسيدات، وفترة مسائية للرجال.</p>
+    <p class="lead">حابب تعرف تفاصيل الاشتراك أو تجي تشوف الصالة؟ ابعتلنا على واتساب أو مرّ علينا بشارع المحافظة، وأهلاً وسهلاً فيك.</p>
+  </div>
+</section>
+
+<!-- ===== Hours cards ===== -->
+<section id="hours" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">الدوام اليومي</div>
+    <h2>ثلاث فترات. اختر فترتك.</h2>
+    <div class="cards">
+      <article class="card reveal">
+        <span class="tag">صباحاً</span>
+        <h3>ميكس</h3>
+        <div class="big-time">8 <small>صباحاً</small> – 12 <small>ظهراً</small></div>
+        <p>فترة صباحية مشتركة، مناسبة قبل الشغل أو الجامعة.</p>
+        <a class="btn btn-black" href="https://wa.me/963948990954?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%AA%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%8A%D9%83%D8%B3%20%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D8%AD%D9%8A%D8%A9" target="_blank" rel="noopener">اسأل عن فترة الميكس</a>
+      </article>
+      <article class="card dark reveal">
+        <span class="tag">ظهراً</span>
+        <h3>سيدات</h3>
+        <div class="big-time">12 <small>ظهراً</small> – 5 <small>مساءً</small></div>
+        <p>فترة مخصصة للسيدات على مدار خمس ساعات يومياً.</p>
+        <a class="btn btn-white" href="https://wa.me/963948990954?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%AA%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%D8%A7%D8%AA" target="_blank" rel="noopener">اسألي عن فترة السيدات</a>
+      </article>
+      <article class="card reveal">
+        <span class="tag">مساءً</span>
+        <h3>رجال</h3>
+        <div class="big-time">5 <small>مساءً</small> – 10 <small>مساءً</small></div>
+        <p>فترة مسائية للرجال، بعد الدوام وبآخر النهار.</p>
+        <a class="btn btn-black" href="https://wa.me/963948990954?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%AA%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AC%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A6%D9%8A%D8%A9" target="_blank" rel="noopener">اسأل عن فترة الرجال</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Services ===== -->
+<section id="services" style="background:var(--ink);color:#fff">
+  <div class="wrap">
+    <div class="kicker" style="color:var(--green)">الخدمات</div>
+    <h2>شو فيك تتمرّن عنا؟</h2>
+    <p class="lead" style="color:var(--stone)">اسألنا على واتساب عن التفاصيل المتوفرة حالياً بالصالة، ومنجاوبك مباشرة.</p>
+    <div class="cards two">
+      <article class="card reveal" style="background:#1c1c1c;color:#fff">
+        <div class="svc-num" style="color:var(--green)">01</div>
+        <h3 class="svc">كمال أجسام</h3>
+        <p style="color:var(--stone)">اسألنا عن تجهيزات تمرين العضلات وبناء الجسم المتوفرة بالصالة.</p>
+      </article>
+      <article class="card reveal" style="background:#1c1c1c;color:#fff">
+        <div class="svc-num" style="color:var(--green)">02</div>
+        <h3 class="svc">أوزان حرة</h3>
+        <p style="color:var(--stone)">اسألنا عن الأوزان الحرة المتوفرة ومواعيد استخدامها بكل فترة.</p>
+      </article>
+      <article class="card reveal" style="background:#1c1c1c;color:#fff">
+        <div class="svc-num" style="color:var(--green)">03</div>
+        <h3 class="svc">لياقة وكارديو</h3>
+        <p style="color:var(--stone)">اسألنا عن خيارات اللياقة والكارديو إذا هدفك النشاط وإنقاص الوزن.</p>
+      </article>
+      <article class="card reveal" style="background:#1c1c1c;color:#fff">
+        <div class="svc-num" style="color:var(--green)">04</div>
+        <h3 class="svc">تدريب شخصي</h3>
+        <p style="color:var(--stone)">اسألنا عن إمكانية التدريب الشخصي والمتابعة حسب هدفك.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Inquiry form ===== -->
+<section id="join" class="form-sec">
+  <div class="wrap reveal">
+    <div class="kicker">استفسار / حجز</div>
+    <h2>ابعتلنا طلبك<br>على واتساب.</h2>
+    <p class="lead">عبّي الحقول، ومنجهزلك رسالة جاهزة بتفتح مباشرة على واتساب الصالة.</p>
+    <form id="waForm">
+      <div>
+        <label for="fName">الاسم</label>
+        <input id="fName" type="text" placeholder="اسمك الكريم" autocomplete="name">
+      </div>
+      <div>
+        <label for="fSection">القسم / الفترة</label>
+        <select id="fSection">
+          <option value="ميكس (8 صباحاً – 12 ظهراً)">ميكس — 8 صباحاً – 12 ظهراً</option>
+          <option value="سيدات (12 ظهراً – 5 مساءً)">سيدات — 12 ظهراً – 5 مساءً</option>
+          <option value="رجال (5 مساءً – 10 مساءً)">رجال — 5 مساءً – 10 مساءً</option>
+        </select>
+      </div>
+      <div>
+        <label for="fGoal">هدفك من التمرين</label>
+        <select id="fGoal">
+          <option value="بناء عضلات / كمال أجسام">بناء عضلات / كمال أجسام</option>
+          <option value="إنقاص وزن ولياقة">إنقاص وزن ولياقة</option>
+          <option value="قوة وأوزان حرة">قوة وأوزان حرة</option>
+          <option value="تدريب شخصي ومتابعة">تدريب شخصي ومتابعة</option>
+          <option value="لسا عم فكر، بدي استفسر">لسا عم فكر، بدي استفسر</option>
+        </select>
+      </div>
+      <div>
+        <label for="fMsg">ملاحظة إضافية (اختياري)</label>
+        <textarea id="fMsg" placeholder="أي سؤال عن الاشتراك أو المواعيد..."></textarea>
+      </div>
+      <button class="btn btn-green" type="submit">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+        إرسال على واتساب
+      </button>
+      <p class="form-note">الرسالة بتنفتح بتطبيق واتساب عندك، وانت بتضغط إرسال. ما بينحفظ أي شي بالموقع.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== Location ===== -->
+<section id="location">
+  <div class="wrap reveal">
+    <div class="kicker">الموقع</div>
+    <h2>شارع المحافظة، حلب.</h2>
+    <p class="lead">مرّ علينا بأي فترة من فترات الدوام، أو افتح الاتجاهات من موبايلك مباشرة.</p>
+    <div class="map-frame">
+      <iframe title="موقع Hulk Gym على الخريطة" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=36.211566,37.1324&z=16&output=embed"></iframe>
+    </div>
+    <div class="loc-row">
+      <a class="btn btn-black" href="https://www.google.com/maps/dir/?api=1&destination=36.211566,37.1324" target="_blank" rel="noopener">افتح الاتجاهات</a>
+      <a class="btn btn-soft" href="https://www.facebook.com/hulk.gym20" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>
+    </div>
+    <div class="contact-list">
+      <div class="contact-row"><span>العنوان</span><div>شارع المحافظة، حلب</div></div>
+      <div class="contact-row"><span>واتساب</span><a href="https://wa.me/963948990954" target="_blank" rel="noopener">+963 948 990 954</a></div>
+      <div class="contact-row"><span>فيسبوك</span><a href="https://www.facebook.com/hulk.gym20" target="_blank" rel="noopener">facebook.com/hulk.gym20</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">HULK<span> GYM</span></div>
+    <p>اصنع قوتك. صالة Hulk Gym بشارع المحافظة، حلب — ميكس 8–12، سيدات 12–5، رجال 5–10.</p>
+    <div class="foot-links">
+      <a href="#hours">الدوام</a>
+      <a href="#services">الخدمات</a>
+      <a href="#join">استفسر</a>
+      <a href="https://wa.me/963948990954" target="_blank" rel="noopener">واتساب</a>
+      <a href="https://www.facebook.com/hulk.gym20" target="_blank" rel="noopener">فيسبوك</a>
+    </div>
+    <div class="foot-bottom">
+      <div>© Hulk Gym — شارع المحافظة، حلب</div>
+      <div class="baymax">Powered by BAYMAX</div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/963948990954" target="_blank" rel="noopener" aria-label="تواصل واتساب مع Hulk Gym">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+</a>
+
+<script>
+// Hero video fallback: if it cannot play, reveal the poster background
+(function(){var v=document.querySelector('.hero video');if(!v)return;
+function hide(){v.style.display='none';}
+v.addEventListener('error',hide,true);
+setTimeout(function(){if(v.readyState===0)hide();},2500);})();
+// WhatsApp inquiry form
+document.getElementById('waForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = document.getElementById('fName').value.trim();
+  var section = document.getElementById('fSection').value;
+  var goal = document.getElementById('fGoal').value;
+  var msg = document.getElementById('fMsg').value.trim();
+  var lines = ['مرحبا Hulk Gym، بدي استفسر عن الاشتراك.'];
+  if(name) lines.push('الاسم: ' + name);
+  lines.push('القسم / الفترة: ' + section);
+  lines.push('الهدف: ' + goal);
+  if(msg) lines.push('ملاحظة: ' + msg);
+  window.open('https://wa.me/963948990954?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+});
+
+// Subtle reveal on scroll
+if('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+</script>
+</body>
+</html>
